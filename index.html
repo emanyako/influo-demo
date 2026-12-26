@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111116"><title>Influo AI · Демо</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;color:#f7f6ff;background:#111116;--line:#ffffff16;--muted:#b6b4c7;--violet:#beacff}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#29213d,transparent 55%);min-height:100dvh;overflow-wrap:anywhere}
+header,main{max-width:860px;margin:auto;padding:16px max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+header,.row,.person,nav{display:flex;align-items:center;gap:8px}
+header{padding-top:calc(14px + env(safe-area-inset-top))}
+header strong{font-size:20px;letter-spacing:-.7px}
+em{font-style:normal;color:var(--violet)}
+header span{background:#b69aff21;color:#dacaff;border-radius:20px;padding:3px 9px;font-size:12px}
+header button{margin-left:auto;font-size:14px}
+main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+h1,h2{letter-spacing:-.035em;line-height:1.22;margin:14px 0 18px}
+h1{font-size:clamp(29px,5vw,42px)}h2{font-size:21px}
+section,form,.stats button{background:#25252fee;border:1px solid var(--line);border-radius:22px;margin:16px 0;padding:20px}
+small,footer,p{display:block;color:var(--muted);margin:10px 0;font-size:14px;white-space:pre-wrap}
+small:first-child{margin-top:0}
+footer{text-align:center;font-size:12px;margin:26px 0}
+.hero{background:radial-gradient(circle at 100% 12%,#9173ff55,transparent 48%),linear-gradient(115deg,#392c61,#211e33);position:relative;isolation:isolate;overflow:hidden;padding:24px}
+.hero:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;border-radius:50%;top:-75px;right:-100px;background:repeating-radial-gradient(circle,transparent 0 11px,#cdbbff3b 12px 13px)}
+.hero small{color:#d5c7ff;font-size:12px;letter-spacing:1px;font-weight:700}
+.hero h2{font-size:clamp(22px,4vw,32px);max-width:540px;margin:24px 0}
+button,input,select,textarea{font:inherit;border-radius:13px;padding:10px 14px;border:1px solid var(--line);color:inherit;min-height:46px;max-width:100%}
+button{background:#ffffff0b;cursor:pointer;font-size:15px;font-weight:550;margin:3px 0}
+button:hover{background:#ffffff1c}
+button:active{transform:scale(.98)}
+.accent{background:var(--violet);color:#201834}
+.accent:hover{background:#d2c6ff}
+:focus-visible{outline:3px solid #90eaff;outline-offset:3px}
+.row{flex-wrap:wrap;gap:5px}
+.row button{padding:8px 10px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stats button{min-width:0;margin:0;padding:14px 4px;border-radius:16px;font-size:clamp(12px,2vw,16px);color:#d2d0df;display:flex;flex-direction:column;align-items:center}
+.stats b{font-size:28px;color:white}
+.bars{display:flex;justify-content:space-around;gap:8px;text-align:center;color:var(--muted);font-size:12px}
+.bars div{height:98px;display:flex;flex-direction:column;justify-content:end;gap:5px;width:10%}
+.bars i{display:block;border-radius:7px;background:linear-gradient(#bda6ff,#7050bb)}
+.avatar{display:grid;place-items:center;background:#483778;border-radius:50%;width:48px;height:48px;flex:none}
+.person small{margin:0}
+.option button{text-align:left;width:100%;padding:16px}
+label{display:block;margin-bottom:14px}
+textarea,input,select{display:block;width:100%;min-width:0;margin-top:6px;background:#18181f;resize:vertical;scroll-margin-bottom:110px}
+.pay{background:#61edbb0d;padding:14px;border-radius:15px;margin:16px 0;color:#cbdbd9;font-size:14px}
+.pay b{display:block;color:#80efbf;font-size:22px}
+hr{border:0;border-top:1px solid var(--line)}
+nav,#notice{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2;background:#1c1b24f5;backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+nav{width:100%;gap:0;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+nav button,nav button.accent{flex:1;padding:5px 0;background:transparent;border:0;font-size:11px;color:var(--muted)}
+nav button.accent{color:#c0aaff}
+svg{display:block;width:23px;height:23px;margin:0 auto 4px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#notice:not(:empty){bottom:calc(94px + env(safe-area-inset-bottom));width:max-content;max-width:90%;border-radius:16px;padding:14px;background:#eee8ff;color:#231a31;pointer-events:none}
+body:has(textarea:focus,input:focus) nav{display:none}
+@media(min-width:950px){
+body{padding-left:220px}
+nav{top:0;left:0;transform:none;width:220px;flex-direction:column;align-items:stretch;padding:100px 16px;gap:8px;border-right:1px solid var(--line)}
+nav button,nav button.accent{flex:none;display:flex;gap:14px;align-items:center;padding:14px;font-size:16px}
+nav button.accent{background:#ad8aff20}
+svg{margin:0}
+body:has(textarea:focus,input:focus) nav{display:flex}
+section,form,.hero{padding:30px}
+.stats{gap:16px}
+}</style></head>
+<body><div id="app">Загрузка Influo AI…</div><div role="status" id="notice"></div>
+<script>const feePercent=12
+function splitMoney(total){
+ const fee=Math.round(total*feePercent/100)
+ return [total,fee,total-fee]
+}
+function dateKey(days=0){
+ const d=new Date()
+ d.setDate(d.getDate()+days)
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function budget(raw){
+ return /^\d{1,8}([.,]\d{1,2})?$/.test(raw)?Math.round(Number(raw.replace(',','.'))*100):0
+}
+function validDate(s){
+ return /^\d{4}-\d\d-\d\d$/.test(s)&&s>dateKey()&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s
+}
+const topics=['Дом и уют','Путешествия','Кулинария']
+const people=[['Лера Мирная','lera.home',0],['Марк Лесной','mark.go',1]]
+function fresh(){
+ return {id:0,authors:people.map((_,i)=>({lang:i,tone:0,length:1,hidden:[],drafts:i?{2:'У Львові люблю гуляти на світанку.'}:{1:'Тёплая лампа у кресла меняет весь вечер.'}})),
+ jobs:[
+ {name:'Лён · Магазин текстиля',brief:'Покажите, как вы сочетаете плед с интерьером. Расскажите об уходе после стирки.',format:'Пост с фото',lang:0,topic:0,end:dateKey(14),price:150000},
+ {name:'Стежка · Городские маршруты',brief:'Составьте прогулку на выходные с тремя остановками.',format:'Ветка из 3 постов',lang:1,topic:1,end:dateKey(21),price:240000},
+ {name:'Зерно · Кофейня',brief:'Поделитесь рецептом утреннего кофе дома.',format:'Короткий пост',lang:0,topic:2,end:dateKey(9),price:95000}
+ ],requests:{}}
+}
+const transitions={none:['pending'],pending:['withdrawn','accepted','rejected'],withdrawn:['pending'],accepted:[],rejected:[]}
+function change(db,j,id,next){
+ const key=j+'-'+id
+ if(!db.jobs[j]||!db.authors[id]||!transitions[db.requests[key]||'none'].includes(next))return false
+ if((next==='pending'||next==='accepted')&&db.jobs[j].end<dateKey())return false
+ db.requests[key]=next
+ return true
+}
+function restore(raw){
+ if(raw===null)return fresh()
+ const d=JSON.parse(raw)
+ const index=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
+ if(!index(d.id,2)||!Array.isArray(d.authors)||d.authors.length!==2||
+ !d.authors.every(a=>index(a.lang,2)&&index(a.tone,3)&&index(a.length,2)&&Array.isArray(a.hidden)&&a.hidden.every(i=>index(i,6))&&a.drafts&&typeof a.drafts==='object'&&!Array.isArray(a.drafts)&&Object.entries(a.drafts).every(([k,v])=>/^[0-5]$/.test(k)&&typeof v==='string'))||
+ !Array.isArray(d.jobs)||d.jobs.length<3||!d.jobs.every(j=>index(j.topic,3)&&index(j.lang,2)&&[j.name,j.brief,j.format,j.end].every(v=>typeof v==='string')&&Number.isSafeInteger(j.price)&&j.price>0)||
+ !d.requests||typeof d.requests!=='object'||Array.isArray(d.requests)||!Object.entries(d.requests).every(([k,v])=>/^(0|[1-9]\d*)-[01]$/.test(k)&&d.jobs[Number(k.split('-')[0])]&&['pending','accepted','withdrawn','rejected'].includes(String(v))&&typeof v==='string'))throw Error('Invalid demo data')
+ return d
+}
+</script><script>const nav=['Главная','Радар','Ассистент','Биржа','Профиль']
+const langs=['Русский','Українська'],tones=['Спокойный','Ироничный','Деловой'],sizes=['Коротко','Подробнее']
+const statuses={pending:'На рассмотрении',accepted:'Принята',rejected:'Отклонена',withdrawn:'Отозвана'}
+const posts=[
+['mira.room','Как выбрать плед, который не скатается после первой стирки?',
+'Я бы посмотрела отзывы с фото после нескольких стирок.|Проверьте плотность вязки.|Спросите, как стирать плед.','На новом пледе разницу почти не видно.',
+'Я б переглянула відгуки з фото після кількох прань.|Перевірте щільність в’язки.|Запитайте, як прати плед.','На новому пледі різницю майже не видно.'],
+['nika.flat','Как сделать съёмную квартиру уютнее без ремонта?',
+'Попробуйте тёплый свет.|Начните с цветных наволочек.|Добавьте коврик у кровати.','При переезде всё заберёте с собой.',
+'Спробуйте тепле світло.|Почніть із кольорових наволочок.|Додайте килимок біля ліжка.','Під час переїзду все заберете із собою.'],
+['igor.train','Куда пойти во Львове до открытия кофеен?',
+'Пройдитесь по площади Рынок.|Встретьте рассвет в парке.|Загляните во дворики центра.','Утром там особенно тихо.',
+'Пройдіться площею Ринок.|Зустріньте світанок у парку.|Зазирніть у дворики центру.','Вранці там особливо тихо.'],
+['rita.pack','Как уместить вещи на выходные в рюкзак?',
+'Сверните футболки в рулоны.|Наденьте объёмную куртку.|Возьмите одну пару обуви.','Останется место для сувениров.',
+'Скрутіть футболки в рулони.|Одягніть об’ємну куртку.|Візьміть одну пару взуття.','Залишиться місце для сувенірів.'],
+['dima.brew','Почему кофе в турке горчит?',
+'Попробуйте светлую обжарку.|Снимите турку до кипения.|Попробуйте другой сорт.','Меняйте по одному параметру за раз.',
+'Спробуйте світле обсмаження.|Зніміть турку до кипіння.|Спробуйте інший сорт.','Змінюйте по одному параметру за раз.'],
+['ola.food','Что добавить в утреннюю овсянку?',
+'Попробуйте печёное яблоко.|Добавьте банан и орехи.|Разомните спелую грушу.','Сладости хватит и без сахара.',
+'Спробуйте печене яблуко.|Додайте банан і горіхи.|Розімніть стиглу грушу.','Солодкості вистачить і без цукру.']]
+function replies(i,a){
+ const p=posts[i],k=2+a.lang*2
+ const intro=[['','План без лишней драмы 🙂 ','Рекомендация. '],['','План без зайвої драми 🙂 ','Рекомендація. ']][a.lang][a.tone]
+ return p[k].split('|').map(s=>intro+s+(a.length?' '+p[k+1]:''))
+}
+
+const ru = {
+  "readError": "Не удалось прочитать данные. Открыта временная сессия.",
+  "writeError": "Сохранение недоступно. Изменения действуют до перезагрузки.",
+  "caughtUp": "Все обсуждения по теме просмотрены",
+  "openRadar": "Открыть радар",
+  "prepare": "Подготовить ответ  →",
+  "drafts": "Черновики",
+  "matching": "Подходящие кампании",
+  "current": "Текущие заявки",
+  "mon": "Пн",
+  "tue": "Вт",
+  "wed": "Ср",
+  "thu": "Чт",
+  "fri": "Пт",
+  "sat": "Сб",
+  "sun": "Вс",
+  "all": "Все",
+  "sameTopic": "Совпадает с темой профиля",
+  "filtered": "По выбранному фильтру",
+  "explore": "Попробуйте новую тему",
+  "reply": "Ответить",
+  "skip": "Пропустить",
+  "unhide": "Сбросить фильтры и пропуски",
+  "replyLang": "Язык ответа",
+  "tone": "Тон",
+  "length": "Длина",
+  "open": "Открыть",
+  "find": "Найти обсуждение",
+  "back": "← Черновики",
+  "save": "Сохранить",
+  "copy": "Копировать",
+  "name": "Название",
+  "brief": "Бриф",
+  "format": "Формат",
+  "topic": "Тема",
+  "language": "Язык",
+  "budget": "Бюджет, грн",
+  "deadline": "Срок",
+  "creator": "Автор",
+  "advertiser": "Рекламодатель",
+  "inbox": "← Все заявки",
+  "cancel": "Отмена",
+  "create": "+ Новая кампания",
+  "relevant": "Подходящие",
+  "expired": "Срок истёк",
+  "accept": "Принять",
+  "reject": "Отклонить",
+  "match": "совпадает",
+  "mismatch": "отличается",
+  "withdraw": "Отозвать",
+  "apply": "Подать заявку",
+  "until": "до",
+  "clear": "Сбросить фильтры",
+  "reset": "Сбросить демоданные",
+  "recover": "Восстановить демоданные",
+  "invalidBudget": "Введите от 0,01 до 99 999 999,99 грн",
+  "invalidDate": "Выберите будущую дату",
+  "invalidFields": "Заполните название, бриф и формат",
+  "added": "Кампания добавлена в демо",
+  "leave": "Выйти без сохранения ответа?",
+  "empty": "Введите ответ",
+  "temporary": "Сохранено только до перезагрузки",
+  "saved": "Черновик сохранён",
+  "copied": "Скопировано",
+  "manual": "Текст выделен. Выберите «Скопировать»",
+  "invalidStatus": "Переход недоступен",
+  "resetConfirm": "Удалить изменения обоих авторов и восстановить демоданные?"
+}
+</script><script>const $=id=>document.getElementById(id)
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const btn=(act,label,on=false)=>`<button data-act="${act}" class="${on?'accent':''}">${label}</button>`
+const row=(items,action,current)=>`<div class="row">${items.map((s,i)=>btn(action+':'+i,s,i===current)).join('')}</div>`
+const money=v=>(v/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₴'
+const key='influo:v1'
+let db,warning='',timer,page=0,filter=-1,role=0,mode=0,post=-1,author=-1,creating=false
+try{db=restore(localStorage.getItem(key))}catch{db=fresh();warning=ru.readError}
+function persist(){
+ if(warning)return
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{warning=ru.writeError}
+}
+function toast(t){
+ $('notice').textContent=t
+ clearTimeout(timer)
+ timer=setTimeout(()=>$('notice').textContent='',3500)
+}
+const paths=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M21 12A9 9 0 1 1 12 3M17 12A5 5 0 1 1 12 7M12 12L21 3','M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z','M3 8H21V21H3ZM8 8V4H16V8M3 13H21M12 12V15','M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8M4 21Q4 15 12 15T20 21']
+const icon=i=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[i]}"/></svg>`
+function profile(i){
+ const [name,handle,t]=people[i]
+ return `<div class="person"><b class="avatar">${name[0]}</b><div><strong>${name}</strong><small>@${handle} · ${topics[t]} · ${langs[db.authors[i].lang]}</small></div></div>`
+}
+function matches(j){return j.topic===people[db.id][2]&&j.lang===db.authors[db.id].lang&&j.end>=dateKey()}
+function active(i){return ['accepted','pending'].includes(db.requests[i+'-'+db.id])}
+function home(a){
+ let i=posts.findIndex((_,i)=>Math.floor(i/2)===people[db.id][2]&&!a.hidden.includes(i))
+ return `<h1>Привет, ${people[db.id][0].split(' ')[0]}!</h1>
+ <section class="hero"><small>РАДАР · ${topics[people[db.id][2]].toUpperCase()}</small>
+ <h2>${i<0?ru.caughtUp:posts[i][1]}</h2>
+ ${i<0?btn('page:1',ru.openRadar,true):btn('edit:'+i,ru.prepare,true)}</section>
+ <h2>Моя активность</h2><div class="stats">${[Object.keys(a.drafts).length,db.jobs.filter(matches).length,db.jobs.filter((_,i)=>active(i)).length].map((n,i)=>btn(['page:2','market:1','market:2'][i],`<b>${n}</b>${[ru.drafts,ru.matching,ru.current][i]}`)).join('')}</div>
+ <section><small>Пример статистики · 7 дней</small><h2>${db.id?'8 640':'12 480'} просмотров</h2><div class="bars">${[33,54,41,78,67,92,84].map((h,i)=>`<div><i style="height:${h}%"></i>${[ru.mon,ru.tue,ru.wed,ru.thu,ru.fri,ru.sat,ru.sun][i]}</div>`).join('')}</div></section>`
+}
+function radar(a){
+ return row([ru.all,...topics],'filter',filter+1)+(posts.map(([name,title],i)=>{
+ const t=Math.floor(i/2)
+ if(a.hidden.includes(i)||filter>=0&&filter!==t)return ''
+ return `<section><small>@${name} · ${topics[t]}</small><h2>${title}</h2><p>${t===people[db.id][2]?ru.sameTopic:filter===t?ru.filtered:ru.explore}</p>${btn('edit:'+i,ru.reply,true)} ${btn('skip:'+i,ru.skip)}</section>`
+ }).join('')||'<p>Нет обсуждений</p>')+btn('clear',ru.unhide)
+}
+function settings(a){
+ return [langs,tones,sizes].map((items,i)=>`<p>${[ru.replyLang,ru.tone,ru.length][i]}</p>${row(items,['lang','tone','length'][i],a[['lang','tone','length'][i]])}`).join('')
+}
+function assistant(a){
+ if(post<0)return `<h2>Черновики</h2>${Object.entries(a.drafts).map(([i,v])=>`<section><small>${posts[i][1]}</small><p>${esc(v)}</p>${btn('edit:'+i,ru.open)}</section>`).join('')||'<p>Черновиков пока нет</p>'}${btn('page:1',ru.find,true)}`
+ return `${btn('page:2',ru.back)}<section><small>@${posts[post][0]}</small><h2>${posts[post][1]}</h2>${settings(a)}</section>
+ <h2>Локальные подсказки</h2><p>Выберите вариант, чтобы заменить текст в редакторе.</p>
+ ${replies(post,a).map((s,i)=>`<div class="option">${btn('variant:'+i,s)}</div>`).join('')}
+ <section><label>Ваш ответ<textarea id="reply" rows="5" maxlength="3000">${esc(a.drafts[post]??replies(post,a)[0])}</textarea></label>${btn('save',ru.save,true)} ${btn('copy',ru.copy)}</section>`
+}
+function form(){
+ const field=(name,title,type='text',extra='')=>`<label>${title}<input required name="${name}" type="${type}" ${extra} maxlength="400"></label>`
+ const select=(name,title,list)=>`<label>${title}<select name="${name}">${list.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></label>`
+ return `<form>${field('name',ru.name)}${field('brief',ru.brief)}${field('format',ru.format)}${select('topic',ru.topic,topics)}${select('lang',ru.language,langs)}${field('price',ru.budget,'text','inputmode="decimal"')}${field('end',ru.deadline,'date','min="'+dateKey(1)+'"')}<button class="accent">Создать кампанию</button></form>`
+}
+function market(a){
+ let top=row([ru.creator,ru.advertiser],'role',role)+'<p>Демозаявки. Договоров, публикаций и платежей нет.</p>'
+ if(role&&author>=0)return top+`<section>${profile(author)}<p>Стиль ответов · ${tones[db.authors[author].tone]}</p>${btn('author:-1',ru.inbox)}</section>`
+ top+=role?btn('new',creating?ru.cancel:ru.create,true)+(creating?form():''):row([ru.all,ru.relevant,ru.current],'mode',mode)
+ return top+(db.jobs.map((j,i)=>{
+ if(!role&&(mode===1&&!matches(j)||mode===2&&!active(i)))return ''
+ const st=db.requests[i+'-'+db.id],expired=j.end<dateKey()
+ const [total,fee,net]=splitMoney(j.price).map(money)
+ let tools=''
+ if(role)tools=people.map(([name],id)=>{
+ const s=db.requests[i+'-'+id]
+ if(!s)return ''
+ return `<hr>${btn('author:'+id,name)} <strong>${statuses[s]}</strong>`+(s==='pending'?`<p>${expired?ru.expired:btn('accepted:'+i+':'+id,ru.accept,true)} ${btn('rejected:'+i+':'+id,ru.reject)}</p>`:'')
+ }).join('')||'<small>Заявок пока нет</small>'
+ else tools=`<p>Тема ${j.topic===people[db.id][2]?ru.match:ru.mismatch} · язык ${j.lang===a.lang?ru.match:ru.mismatch}</p>
+ ${st?`<strong>${statuses[st]}</strong> `:''}${st==='pending'?btn('withdrawn:'+i,ru.withdraw):!expired&&(!st||st==='withdrawn')?btn('pending:'+i,ru.apply,true):''}`
+ return `<section><small>${topics[j.topic]} · ${langs[j.lang]} · ${expired?ru.expired:ru.until} ${j.end.split('-').reverse().map(esc).join('.')}</small><h2>${esc(j.name)}</h2>${esc(j.brief)}<p>${esc(j.format)}</p><div class="pay">${total} − ${fee} комиссии (${feePercent}%)<b>Автору ${net}</b></div>${tools}</section>`
+ }).reverse().join('')||'<p>Кампаний нет</p>'+btn('mode:0',ru.clear))
+}
+function render(){
+ const a=db.authors[db.id]
+ const body=[home,radar,assistant,market,()=>`<section>${profile(db.id)}${row(people.map(p=>p[0]),'switch',db.id)}${settings(a)}</section>${btn('reset',ru.reset)}`][page](a)
+ $('app').innerHTML=`<header><strong><em>✦</em> Influo AI</strong><span>Демо</span>${btn('page:4','@'+people[db.id][1])}</header><main>${warning?`<section role="alert">${warning} ${btn('reset',ru.recover)}</section>`:''}${page?'<h1>'+nav[page]+'</h1>':''}${body}<footer>Вымышленные данные · Без отправки в Threads</footer></main><nav>${nav.map((s,i)=>btn('page:'+i,icon(i)+s,i===page)).join('')}</nav>`
+}
+$('app').onsubmit=e=>{
+ e.preventDefault()
+ const v=Object.fromEntries(new FormData(e.target))
+ const price=budget(v.price)
+ if(!price)return toast(ru.invalidBudget)
+ if(!validDate(v.end))return toast(ru.invalidDate)
+ if(![v.name,v.brief,v.format].every(x=>x.trim()))return toast(ru.invalidFields)
+ db.jobs.push({...v,topic:+v.topic,lang:+v.lang,price})
+ creating=false
+ persist();render();toast(ru.added)
+}
+$('app').onclick=async e=>{
+ const b=e.target.closest('[data-act]')
+ if(!b)return
+ const [act,x,y]=b.dataset.act.split(':'),n=Number(x),a=db.authors[db.id],field=$('reply')
+ const move=['page','market','edit','switch','reset','role','author'].includes(act)
+ if(move&&field&&field.value!==(a.drafts[post]??replies(post,a)[0])&&!confirm(ru.leave))return
+ let keep
+ switch(act){
+ case 'page':page=n;post=-1;filter=-1;role=mode=0;author=-1;creating=false;break
+ case 'market':page=3;mode=n;role=0;break
+ case 'switch':db.id=n;break
+ case 'filter':filter=n-1;break
+ case 'skip':a.hidden.push(n);break
+ case 'clear':filter=-1;a.hidden=[];break
+ case 'edit':page=2;post=n;break
+ case 'lang':case 'tone':case 'length':
+ if(field&&(a.drafts[post]!==undefined||field.value!==replies(post,a)[0]))keep=field.value
+ a[act]=n;break
+ case 'variant':field.value=replies(post,a)[n];field.focus();return
+ case 'save':
+ if(!field.value.trim())return toast(ru.empty)
+ a.drafts[post]=field.value;persist()
+ if(warning)render()
+ return toast(warning?ru.temporary:ru.saved)
+ case 'copy':
+ if(!field.value.trim())return toast(ru.empty)
+ try{await navigator.clipboard.writeText(field.value);toast(ru.copied)}
+ catch{field.focus();field.select();toast(ru.manual)}
+ return
+ case 'role':role=n;mode=0;author=-1;creating=false;break
+ case 'mode':mode=n;break
+ case 'author':author=n;break
+ case 'new':creating=!creating;break
+ case 'accepted':case 'rejected':case 'pending':case 'withdrawn':
+ if(!change(db,n,y===undefined?db.id:Number(y),act))return toast(ru.invalidStatus)
+ toast(statuses[act]);break
+ case 'reset':
+ if(!confirm(ru.resetConfirm))return
+ db=fresh();warning='';page=role=mode=0;post=author=filter=-1;creating=false;break
+ }
+ persist();render()
+ if(keep!==undefined)$('reply').value=keep
+ if(move)window.scrollTo(0,0)
+}
+persist()
+render()</script></body></html>
